@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | NRBSG Official</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <section class="gallery-header">
+        <div class="container">
+            <h1>Our <span>Memories</span></h1>
+            <p>Northern Railway Bharat Scouts & Guides ki sunehri yaadein aur sewa ke pal.</p>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <div class="gallery-container">
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1526495124232-a02e18494d17?q=80&w=600" alt="Scout Camp">
+                <div class="gallery-overlay">
+                    <div class="overlay-text">
+                        <h4>Annual Training Camp</h4>
+                        <span>Lucknow Division</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1510070112810-d4e9a46d9e91?q=80&w=600" alt="Social Service">
+                <div class="gallery-overlay">
+                    <div class="overlay-text">
+                        <h4>Railway Station Service</h4>
+                        <span>New Delhi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=600" alt="Training">
+                <div class="gallery-overlay">
+                    <div class="overlay-text">
+                        <h4>First Aid Training</h4>
+                        <span>Ambala Division</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=600" alt="Campfire">
+                <div class="gallery-overlay">
+                    <div class="overlay-text">
+                        <h4>Grand Campfire Night</h4>
+                        <span>State HQ</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        function loadComponent(id, file) {
+            fetch(file).then(r => r.text()).then(d => document.getElementById(id).innerHTML = d);
+        }
+        loadComponent('header-placeholder', 'header.html');
+        loadComponent('footer-placeholder', 'footer.html');
+    </script>
+</body>
+</html>

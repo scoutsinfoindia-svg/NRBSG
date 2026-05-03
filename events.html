@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upcoming Events | NRBSG</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <section class="events-hero">
+        <div class="container">
+            <h1>Upcoming <span>Events & Camps</span></h1>
+            <p>Northern Railway Bharat Scouts & Guides ke naye programs aur camps ki jankari yahan dekhein.</p>
+        </div>
+    </section>
+
+    <section class="events-section">
+        <div class="container">
+            <div class="events-grid">
+                
+                <div class="event-card">
+                    <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=500');">
+                        <div class="event-date">10 <span>MAY</span></div>
+                    </div>
+                    <div class="event-info">
+                        <span class="event-category">State Level</span>
+                        <h3>Rajya Puraskar Testing Camp</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> State HQ, New Delhi</p>
+                        <p>Testing camp for eligible scouts and guides of all divisions.</p>
+                        <a href="#" class="btn-sm">View Details</a>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1526495124232-a02e18494d17?q=80&w=500');">
+                        <div class="event-date">22 <span>JUN</span></div>
+                    </div>
+                    <div class="event-info">
+                        <span class="event-category">Adventure</span>
+                        <h3>Himalayan Trekking Expedition</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Manali, Himachal Pradesh</p>
+                        <p>Annual trekking program for Rovers and Rangers of Northern Railway.</p>
+                        <a href="#" class="btn-sm">Apply Now</a>
+                    </div>
+                </div>
+
+                <div class="event-card">
+    <div class="event-image" style="background-image: url('camp.jpg');">
+        <div class="event-date">10 <span>MAY</span></div>
+    </div>
+    <div class="event-info">
+        <span class="event-category">State Level</span>
+        <h3>Rajya Puraskar Testing Camp</h3>
+        <p><i class="fas fa-map-marker-alt"></i> State HQ, New Delhi</p>
+        
+        <!-- Buttons Container -->
+        <div class="event-actions" style="display: flex; gap: 10px; margin-top: 15px;">
+            <a href="event-details.html" class="btn-view">View Details</a>
+            <button onclick="handleApply('Rajya Puraskar Testing Camp')" class="btn-apply">Apply Now</button>
+        </div>
+    </div>
+</div>
+
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        function loadComponent(id, file) {
+            fetch(file).then(r => r.text()).then(d => document.getElementById(id).innerHTML = d);
+        }
+        loadComponent('header-placeholder', 'header.html');
+        loadComponent('footer-placeholder', 'footer.html');
+    </script>
+    <script>
+    function handleApply(eventName) {
+        // Filhal hum 'localStorage' ka use kar rahe hain login check karne ke liye
+        // Jab aapka backend ban jayega tab yahan se API check hogi
+        const isLoggedIn = localStorage.getItem('isLoggedIn'); 
+
+        if (isLoggedIn === 'true') {
+            // Agar login hai toh apply process start karein
+            alert("Success! You have applied for: " + eventName);
+            
+            // Button ka text badalne ke liye (optional)
+            event.target.innerText = "Applied ✅";
+            event.target.style.background = "#28a745";
+            event.target.disabled = true;
+        } else {
+            // Agar login nahi hai toh login page par bhejein
+            alert("Please Login first to apply for this event.");
+            window.location.href = "login.html";
+        }
+    }
+
+    // Header/Footer load karne wala purana code yahan rahega
+    function loadComponent(id, file) {
+        fetch(file).then(r => r.text()).then(d => document.getElementById(id).innerHTML = d);
+    }
+    loadComponent('header-placeholder', 'header.html');
+    loadComponent('footer-placeholder', 'footer.html');
+</script>
+</body>
+</html>
